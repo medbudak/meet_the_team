@@ -1,0 +1,244 @@
+body {
+    margin: 0; /* Sayfanın kenar boşluklarını kaldırır*/
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: url(arkaplan.jpg);
+    background-size: cover; /*Resmi ekranı kaplayacak şekilde ayarlar*/
+    background-position: center; /*Resmi ortalar*/
+    color :snow;
+}
+
+.resimlogo {
+    height: 40px; /*Logo yüksekliği*/
+    margin-right: 20px; /*Sağ boşluk*/
+}
+
+.navbar {
+    display: flex; /*Logo ve menüyü yan yana dizer*/
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0,7);
+    color:white
+}
+
+.menu {
+    display:flex;
+    justify-content: center;
+    gap: 1rem; /*Elemanlar arası boşluk*/
+    list-style: none; /* Liste noktalarını kaldırır*/
+}
+
+.menu li a{
+    color:white;
+    text-decoration: none;
+    font-weight: bold;
+}
+.menu li a:hover {
+    color: #00bfff;
+}
+
+button {
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    padding: 12px 20px;
+    border: white;
+    border-radius: 5px; /*Köşeleri yuvarlatır*/
+    cursor:pointer; /*İmleç el simgesi olur*/
+    transition: all 0.3s ease; /*Hover geçiş efekti*/
+}
+button:hover{
+    background-color: white;
+    color:navy;
+    transform: scale(1.05); /*Hover'da biraz büyür*/
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7); /*Gölge efekti*/
+}
+
+.hero {
+    display:flex;
+    justify-content: center;
+    padding:2rem;
+}
+
+.metin{
+    flex: 1;
+    font-size: 20px;
+    text-align: center;
+}
+
+.hizmetler{
+    display : grid;
+    grid-template-columns: repeat(3,1fr); /* 3 sütun*/
+    gap : 1rem;
+    padding:2rem;
+}
+
+.hizmet {
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 1rem;
+  border: 1px solid white;
+  text-align: center;
+  transition: all 0.3s ease ; /*Hover geçiş efekti*/
+}
+
+.hizmet:hover {
+  background-color: white;
+  color:navy;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+}
+
+/* (task2.html) */
+.pricing-wrapper {
+  display: flex; /* Kartları yan yana dizmek için Flex kullanımı */
+  justify-content: center; /* Ortalamak için */
+  gap: 1rem; /* Kartlar arası boşluk */
+  list-style: none; /* Liste işaretlerini kaldırmak için */
+  padding: 2rem; /* Üstten ve alttan boşluk vermek için */
+  flex-wrap: wrap; /* Küçük ekranlarda kartların alt alta düşmesi için*/
+}
+
+.card-body {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  flex: 1; /* Kartların eşit genişlikte olması için */
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+}
+
+/* Responsive Media */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* Mobilde resim üstte, yazı altta */
+  }
+
+  .hizmetler {
+    grid-template-columns: repeat(2, 1fr); /* Tablet için 2 sütun */
+  }
+
+  .pricing-wrapper {
+    flex-direction: column;
+    align-items: center; /* Mobilde kartlar alt alta */
+  }
+}
+
+@media (max-width: 480px) {
+  .hizmetler {
+    grid-template-columns: 1fr; /* Mobilde tek sütun */
+  }
+}
+
+nav{
+    background-color: rgba(0, 0, 0, 0,7);
+    padding: 3rem;
+}
+
+nav ul {
+  display: flex; /*Menü elemanlarını yan yana dizer*/
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  list-style: none; /*Noktaları kaldırır*/
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li a {
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  text-decoration: none; /*Alt çizgi yok*/
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  color: navy;
+}
+
+
+h1 , p {
+    text-align: center;
+}
+
+.team {
+    display:flex;
+    justify-content:center;
+    flex-wrap: wrap; /*Küçük ekranda alt alta - Sığmayanı alta atıyor*/
+    gap: 20px;
+    padding: 40px;
+}
+
+.card{
+    width: 250px;
+    height: 320px;
+    perspective: 1000px; /*3D görünüm için*/
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%; 
+    transition: transform 0.8s; /*Animasyon süresi*/
+    transform-style: preserve-3d; /*3D dönüşüm*/
+}
+
+.card:hover .card-inner{
+    transform: rotateY(180deg); /* Hover'da kart döner */
+}
+
+.card-front, .card-back { 
+    position: absolute; 
+    width: 100%; 
+    height: 100%; 
+    backface-visibility: hidden; /*Arka yüz gizlenir*/
+    border-radius: 10px; 
+    overflow: hidden; /*Taşan içerik gizleniyor*/
+    text-align: center; 
+    background: rgba(0,0,0,0.7); 
+    color: #fff; 
+}
+
+.card-front img {
+  width: 100%; /*Resim kartı kaplar*/
+  height: 200px;
+  object-fit: contain; /*Resmi kırpmadan yerleştirir*/
+}
+
+.card-front h3 {
+  margin: 10px 0;
+}
+
+.card-back {
+  transform: rotateY(180deg); /*Arka yüz döner*/
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+/* Geri dönüş butonu */
+.back-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.back-link:hover {
+  background: white;
+  color : navy;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+}
